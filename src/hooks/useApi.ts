@@ -20,6 +20,14 @@ export interface AdminApi {
   post: (path: CollectionRoute, body: Payload) => Promise<SavedRow>;
   patch: (path: ItemRoute, body: Payload) => Promise<SavedRow>;
   del: (path: ItemRoute) => Promise<void>;
+  /** Enregistre un projet, ses tags et sa stack en une seule transaction. */
+  saveProjectFull: (id: number, body: ProjectFullPayload) => Promise<void>;
+}
+
+export interface ProjectFullPayload {
+  project: Payload;
+  tags: string[];
+  techStack: { label: string; type: string }[];
 }
 
 /** Message d'erreur renvoyé par le back, s'il y en a un. */
@@ -67,6 +75,9 @@ export function useApi(): AdminApi {
       },
       del: async (path) => {
         await send(path, { method: "DELETE" });
+      },
+      saveProjectFull: async (id, body) => {
+        await send(`/projects/${id}/full`, { method: "PUT", body: JSON.stringify(body) });
       },
     };
   }, [logout]);

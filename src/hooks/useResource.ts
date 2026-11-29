@@ -35,8 +35,9 @@ export function useResource<E extends AdminEndpoint>(endpoint: E) {
     void load();
   }, [load]);
 
+  // Rechargement en arrière-plan : on garde les données affichées (loading
+  // reste false) pour ne pas démonter la page ni perdre la position de scroll.
   const reload = useCallback(() => {
-    setState((current) => ({ ...current, loading: true }));
     void load();
   }, [load]);
 

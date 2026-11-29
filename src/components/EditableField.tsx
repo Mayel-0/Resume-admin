@@ -10,8 +10,8 @@ interface EditableFieldProps<T> {
   fieldKey: TextField<T>;
   /** Route de l'élément, ex. "/projects/12" */
   route: ItemRoute;
-  /** "html" : zone de texte multi-ligne, rendue comme du HTML */
-  type?: "text" | "html";
+  /** "html" : zone multi-ligne rendue comme du HTML ; "multiline" : zone multi-ligne rendue en texte */
+  type?: "text" | "html" | "multiline";
 }
 
 export function EditableField<T extends object>({
@@ -61,7 +61,7 @@ export function EditableField<T extends object>({
       >
         {type === "html"
           ? <span dangerouslySetInnerHTML={{ __html: saved }} />
-          : <span>{saved}</span>
+          : <span style={type === "multiline" ? { whiteSpace: "pre-wrap" } : undefined}>{saved}</span>
         }
         <button className="editable-field__edit-btn">✏️</button>
       </div>
@@ -72,18 +72,18 @@ export function EditableField<T extends object>({
   return (
     <div className="editable-field editable-field--editing">
 
-      {type === "html" ? (
-        <textarea
-          value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-          rows={6}
-          autoFocus
-        />
-      ) : (
+      {type === "text" ? (
         <input
           type="text"
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
+          autoFocus
+        />
+      ) : (
+        <textarea
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          rows={6}
           autoFocus
         />
       )}
