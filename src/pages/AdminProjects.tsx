@@ -3,6 +3,8 @@ import { highestOrder } from "../lib/order";
 import { ProjectEditForm } from "../components/ProjectEditForm";
 import { CreateField } from "../components/CreateField";
 import { DeleteButton } from "../components/DeleteField";
+import { ImageDrop } from "../components/ImageDrop";
+import { imageSrc } from "../lib/imageSrc";
 
 export default function AdminProjects() {
   const projectsResource = useResource("/projects");
@@ -29,38 +31,55 @@ export default function AdminProjects() {
     <section className="admin-project">
       <h2>Project</h2>
       <div className="admin-project__inner">
-        <div className="admin-project__create">
-          <CreateField route="/projects" currentOrder={maxOrder} onSuccess={loadProjects} withSlug>
+        <details className="admin-project__create">
+          <summary>＋ Nouveau projet</summary>
+          <CreateField
+            key={projects.length}
+            route="/projects"
+            currentOrder={maxOrder}
+            onSuccess={loadProjects}
+            withSlug
+          >
+            <label>Image</label>
+            <ImageDrop name="imageUrl" />
             <label>Titre</label>
             <input name="title" type="text"/>
-            <label>imageUrl</label>
-            <input name="imageUrl" type="text"/>
-            <label>year</label>
+            <label>Année</label>
             <input name="year" type="text"/>
-            <label>visibility</label>
+            <label>Visibilité</label>
             <input name="visibility" type="text"/>
-            <label>Intro</label>
+            <label>Phrase d'accroche</label>
             <input name="intro" type="text"/>
-            <label>contextTitle</label>
+            <label>Titre du bloc contexte</label>
             <input name="contextTitle" type="text"/>
-            <label>context</label>
+            <label>Contexte</label>
             <textarea name="context" rows={4} />
-            <label>readme</label>
+            <label>Description détaillée (readme)</label>
             <textarea name="readme" rows={4} />
-            <label>note</label>
+            <label>Note</label>
             <textarea name="note" rows={4} />
-            <label>githubUrl</label>
+            <label>Lien GitHub</label>
             <input name="githubUrl" type="text"/>
-            <label>liveUrl</label>
+            <label>Lien du site en ligne</label>
             <input name="liveUrl" type="text"/>
-            <label>linkLabel</label>
+            <label>Texte du bouton de lien</label>
             <input name="linkLabel" type="text"/>
           </CreateField>
-        </div>
-        <hr></hr>
+        </details>
         <div className="admin-project__list">
         {projects.map((project) => (
-          <article key={project.id} className="admin-project__card">
+          <details key={project.id} className="admin-project__card">
+            <summary className="project-summary">
+              {project.imageUrl ? (
+                <img className="project-summary__thumb" src={imageSrc(project.imageUrl)} alt="" />
+              ) : (
+                <span className="project-summary__thumb project-summary__thumb--empty">Pas d'image</span>
+              )}
+              <span className="project-summary__text">
+                <strong>{project.title}</strong>
+                <small>{project.year ?? "—"} · {project.visibility}</small>
+              </span>
+            </summary>
             <ProjectEditForm
               project={project}
               tags={projectTags.filter((tag) => tag.projectId === project.id)}
@@ -72,7 +91,7 @@ export default function AdminProjects() {
               route={`/projects/${project.id}`}
               onSuccess={loadProjects}
             />
-          </article>
+          </details>
         ))}
         </div>
       </div>

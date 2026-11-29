@@ -42,7 +42,7 @@ export default function AdminSections() {
               />
             </div>
             <div className="admin-sections__field">
-              <label>Text</label>
+              <label>Texte</label>
               <EditableField
                 item={section}
                 route={`/sections/${section.id}`}

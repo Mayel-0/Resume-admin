@@ -1,14 +1,30 @@
 import { useState, type FormEvent } from "react";
 import { useApi } from "../hooks/useApi";
 import { toError } from "../lib/errors";
+import { ImageDrop } from "./ImageDrop";
 import type { Project, ProjectTag, ProjectTechStack, TechType } from "../models";
 
 /** Champs courts (input) puis longs (textarea) du formulaire projet. */
 const SHORT_FIELDS = [
-  "title", "imageUrl", "year", "visibility", "intro", "contextTitle",
+  "title", "year", "visibility", "intro", "contextTitle",
   "githubUrl", "liveUrl", "linkLabel",
 ] as const;
 const LONG_FIELDS = ["context", "readme", "note"] as const;
+
+/** Libellés lisibles : ce que chaque champ modifie sur le site. */
+const LABELS: Record<string, string> = {
+  title: "Titre du projet",
+  year: "Année",
+  visibility: "Visibilité",
+  intro: "Phrase d'accroche",
+  contextTitle: "Titre du bloc contexte",
+  githubUrl: "Lien GitHub",
+  liveUrl: "Lien du site en ligne",
+  linkLabel: "Texte du bouton de lien",
+  context: "Contexte",
+  readme: "Description détaillée (readme)",
+  note: "Note",
+};
 
 interface StackRow {
   label: string;
@@ -27,7 +43,7 @@ interface ProjectEditFormProps {
 export function ProjectEditForm({ project, tags, stack, onSaved }: ProjectEditFormProps) {
   const [fields, setFields] = useState<Record<string, string>>(() =>
     Object.fromEntries(
-      [...SHORT_FIELDS, ...LONG_FIELDS].map((key) => [key, project[key] ?? ""]),
+      [...SHORT_FIELDS, ...LONG_FIELDS, "imageUrl" as const].map((key) => [key, project[key] ?? ""]),
     ),
   );
   const [tagsText, setTagsText] = useState(tags.map((t) => t.tag).join(", "));
@@ -70,10 +86,15 @@ export function ProjectEditForm({ project, tags, stack, onSaved }: ProjectEditFo
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} className="project-form">
+      <div className="project-form__media">
+        <h3>Image du projet</h3>
+        <ImageDrop value={fields.imageUrl} onChange={(url) => setField("imageUrl", url)} />
+      </div>
+      <div className="project-form__grid">
       {SHORT_FIELDS.map((key) => (
         <div className="admin-project__field" key={key}>
-          <label htmlFor={`${project.id}-${key}`}>{key}</label>
+          <label htmlFor={`${project.id}-${key}`}>{LABELS[key]}</label>
           <input
             id={`${project.id}-${key}`}
             type="text"
@@ -82,9 +103,10 @@ export function ProjectEditForm({ project, tags, stack, onSaved }: ProjectEditFo
           />
         </div>
       ))}
+      </div>
       {LONG_FIELDS.map((key) => (
         <div className="admin-project__field" key={key}>
-          <label htmlFor={`${project.id}-${key}`}>{key}</label>
+          <label htmlFor={`${project.id}-${key}`}>{LABELS[key]}</label>
           <textarea
             id={`${project.id}-${key}`}
             rows={5}
@@ -102,6 +124,11 @@ export function ProjectEditForm({ project, tags, stack, onSaved }: ProjectEditFo
           value={tagsText}
           onChange={(e) => setTagsText(e.target.value)}
         />
+        <ul className="chips" aria-label="Aperçu des tags">
+          {tagsText.split(",").map((t) => t.trim()).filter(Boolean).map((t) => (
+            <li className="chip" key={t}>{t}</li>
+          ))}
+        </ul>
       </div>
 
       <div className="admin-project__relation">

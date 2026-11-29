@@ -22,54 +22,54 @@ export default function AdminSocials() {
             currentOrder={maxOrder}
             onSuccess={loadSocials}
           >
-            <label>label</label>
+            <label>Nom affiché</label>
             <input name="label" type="text" />
-            <label>handle</label>
+            <label>Pseudo</label>
             <input name="handle" type="text" />
-            <label>href</label>
+            <label>Lien</label>
             <input name="href" type="text" />
-            <label>icon</label>
+            <label>Icône</label>
             <input name="icon" type="text" />
-            <label>path</label>
+            <label>Tracé SVG (path)</label>
             <input name="path" type="text" />
-            <label>viewbox</label>
+            <label>viewBox SVG</label>
             <input name="viewbox" type="text" />
           </CreateField>
         </div>
         <div className="admin-socials__list">
           {socials.map((social) => (
             <article key={social.id} className="admin-socials__card">
-              <label>label</label>
+              <label>Nom affiché</label>
               <EditableField
                 item={social}
                 route={`/socials/${social.id}`}
                 fieldKey="label"
               />
-              <label>handle</label>
+              <label>Pseudo</label>
               <EditableField
                 item={social}
                 route={`/socials/${social.id}`}
                 fieldKey="handle"
               />
-              <label>href</label>
+              <label>Lien</label>
               <EditableField
                 item={social}
                 route={`/socials/${social.id}`}
                 fieldKey="href"
               />
-              <label>icon</label>
+              <label>Icône</label>
               <EditableField
                 item={social}
                 route={`/socials/${social.id}`}
                 fieldKey="icon"
               />
-              <label>path</label>
+              <label>Tracé SVG (path)</label>
               <EditableField
                 item={social}
                 route={`/socials/${social.id}`}
                 fieldKey="path"
               />
-              <label>viewbox</label>
+              <label>viewBox SVG</label>
               <EditableField
                 item={social}
                 route={`/socials/${social.id}`}

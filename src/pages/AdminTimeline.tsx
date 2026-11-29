@@ -39,7 +39,7 @@ export default function AdminTimeline() {
         {timelines.map((timeline) => (
           <article key={timeline.id} className="admin-timeline__card">
             <div className="admin-timeline__field">
-              <label>period</label>
+              <label>Période</label>
               <EditableField
                 item={timeline}
                 route={`/timeline/${timeline.id}`}
@@ -47,7 +47,7 @@ export default function AdminTimeline() {
               />
             </div>
             <div className="admin-timeline__field">
-              <label>title</label>
+              <label>Titre</label>
               <EditableField
                 item={timeline}
                 route={`/timeline/${timeline.id}`}
@@ -55,7 +55,7 @@ export default function AdminTimeline() {
               />
             </div>
             <div className="admin-timeline__field">
-              <label>subtitle</label>
+              <label>Sous-titre</label>
               <EditableField
                 item={timeline}
                 route={`/timeline/${timeline.id}`}
@@ -63,7 +63,7 @@ export default function AdminTimeline() {
               />
             </div>
             <div className="admin-timeline__field">
-              <label>text</label>
+              <label>Texte</label>
               <EditableField
                 item={timeline}
                 route={`/timeline/${timeline.id}`}

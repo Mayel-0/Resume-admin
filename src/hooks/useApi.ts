@@ -20,6 +20,8 @@ export interface AdminApi {
   post: (path: CollectionRoute, body: Payload) => Promise<SavedRow>;
   patch: (path: ItemRoute, body: Payload) => Promise<SavedRow>;
   del: (path: ItemRoute) => Promise<void>;
+  /** Envoie une image au serveur et renvoie son chemin, ex. "/uploads/abc.webp". */
+  upload: (file: File) => Promise<string>;
   /** Enregistre un projet, ses tags et sa stack en une seule transaction. */
   saveProjectFull: (id: number, body: ProjectFullPayload) => Promise<void>;
 }
@@ -75,6 +77,15 @@ export function useApi(): AdminApi {
       },
       del: async (path) => {
         await send(path, { method: "DELETE" });
+      },
+      upload: async (file) => {
+        const res = await send("/uploads", {
+          method: "POST",
+          headers: { "Content-Type": file.type },
+          body: file,
+        });
+        const data = (await res.json()) as { url: string };
+        return data.url;
       },
       saveProjectFull: async (id, body) => {
         await send(`/projects/${id}/full`, { method: "PUT", body: JSON.stringify(body) });
