@@ -1,3 +1,4 @@
+import DOMPurify from "dompurify";
 import { useState } from "react";
 import { useApi } from "../hooks/useApi";
 import { toError } from "../lib/errors";
@@ -60,7 +61,7 @@ export function EditableField<T extends object>({
         title="Cliquer pour modifier"
       >
         {type === "html"
-          ? <span dangerouslySetInnerHTML={{ __html: saved }} />
+          ? <span dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(saved) }} />
           : <span style={type === "multiline" ? { whiteSpace: "pre-wrap" } : undefined}>{saved}</span>
         }
         <button className="editable-field__edit-btn">✏️</button>
