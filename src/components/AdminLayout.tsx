@@ -33,6 +33,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
           <NavLink to="/socials">socials</NavLink>
           <NavLink to="/skills">Compétences</NavLink>
           <NavLink to="/briefs">Briefs</NavLink>
+          <NavLink to="/services">Micro-entreprise</NavLink>
         </nav>
 
         {/* ── Contenu central ───────────────────────── */}
