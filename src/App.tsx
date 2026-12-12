@@ -14,6 +14,7 @@ import AdminTimeline from "./pages/AdminTimeline";
 import AdminSocials from "./pages/AdminSocials";
 import AdminSkills from "./pages/AdminSkills";
 import AdminBriefs from "./pages/AdminBriefs";
+import AdminServices from "./pages/AdminServices";
 
 
 function App() {
@@ -109,6 +110,17 @@ function App() {
               <ProtectedRoute>
                 <AdminLayout>
                   <AdminBriefs />
+                </AdminLayout>
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/services"
+            element={
+              <ProtectedRoute>
+                <AdminLayout>
+                  <AdminServices />
                 </AdminLayout>
               </ProtectedRoute>
             }
